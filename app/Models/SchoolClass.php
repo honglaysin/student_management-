@@ -2,21 +2,78 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class SchoolClass extends Model
 {
-    use HasFactory;
-
-    // Mass assignable fields
     protected $fillable = [
-        'name', // e.g., "Grade 1", "Grade 2"
+        'name',
+        'grade_level',
+        'schedule_image',
     ];
 
-    // Relationship with schedules
+    /**
+     * Students in this class
+     */
+    public function students()
+    {
+        return $this->hasMany(
+            \App\Models\Student::class,
+            'class_id'
+        );
+    }
+
+    /**
+     * Teachers assigned to this class
+     */
+    public function teachers()
+    {
+        return $this->belongsToMany(
+            \App\Models\Teacher::class,
+            'class_teacher',
+            'class_id',
+            'teacher_id'
+        );
+    }
+public function teacher()
+{
+    return $this->belongsToMany(
+        \App\Models\Teacher::class,
+        'class_teacher',
+        'class_id',
+        'teacher_id'
+    );
+}
+    /**
+     * Class schedules
+     */
     public function schedules()
     {
-        return $this->hasMany(Schedule::class, 'class_id');
+        return $this->hasMany(
+            \App\Models\Schedule::class,
+            'class_id'
+        );
+    }
+
+    /**
+     * Attendance records
+     */
+    public function attendances()
+    {
+        return $this->hasMany(
+            \App\Models\Attendance::class,
+            'class_id'
+        );
+    }
+
+    /**
+     * Scores for this class
+     */
+    public function scores()
+    {
+        return $this->hasMany(
+            \App\Models\Score::class,
+            'class_id'
+        );
     }
 }

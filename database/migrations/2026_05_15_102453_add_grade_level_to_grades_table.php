@@ -11,14 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('admins', function (Blueprint $table) {
-    $table->id();
-    $table->string('name');
-    $table->string('email')->unique();
-    $table->string('password');
-    $table->timestamps();
-});
-
+        Schema::table('grades', function (Blueprint $table) {
+            $table->integer('grade_level')->nullable()->after('grade_status');
+        });
     }
 
     /**
@@ -26,6 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('admins');
+        Schema::table('grades', function (Blueprint $table) {
+            $table->dropColumn('grade_level');
+        });
     }
 };
